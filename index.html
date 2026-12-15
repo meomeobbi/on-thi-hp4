@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Học phần 4 — 46 câu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eaf1fa;
+        --bg-soft: #f4f8fd;
+        --card: #ffffff;
+        --ink: #12233f;
+        --ink-soft: #4a5d7a;
+        --cobalt: #155eef;
+        --cobalt-dark: #0e46b8;
+        --cobalt-soft: #e3edfe;
+        --orange: #f97316;
+        --orange-soft: #fff1e6;
+        --line: #d3e0f2;
+        --green: #12805c;
+        --green-soft: #e2f4ec;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #dcebfb 0, var(--bg) 220px, var(--bg-soft) 100%);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+
+      header.top { margin-bottom: 16px; }
+      header.top h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 4.5vw, 2rem); font-weight: 800; letter-spacing: -0.01em; }
+      header.top h1 .accent { color: var(--cobalt); }
+      header.top p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; max-width: 640px; }
+
+
+      .controls {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px; margin: 14px 0 18px; box-shadow: 0 6px 24px rgba(21, 94, 239, 0.07);
+      }
+      .search-box { position: relative; }
+      .search-box input {
+        width: 100%; min-height: 46px; padding: 10px 14px 10px 42px;
+        border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg-soft);
+        color: var(--ink); font-size: 1rem; outline: none;
+      }
+      .search-box input:focus { border-color: var(--cobalt); background: #fff; box-shadow: 0 0 0 3px var(--cobalt-soft); }
+      .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+      .search-results { margin-top: 10px; display: none; max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+      .search-results.open { display: block; }
+      .search-results button {
+        display: block; width: 100%; text-align: left; background: #fff; border: 0;
+        border-bottom: 1px solid #e7eef9; padding: 11px 14px; min-height: 44px;
+        font-size: 0.92rem; line-height: 1.45; color: var(--ink);
+      }
+      .search-results button:last-child { border-bottom: 0; }
+      .search-results button:hover, .search-results button:focus-visible { background: var(--cobalt-soft); }
+      .search-results .rnum { font-weight: 700; color: var(--cobalt); margin-right: 6px; }
+      .search-empty { padding: 14px; color: var(--ink-soft); font-size: 0.92rem; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        min-height: 40px; padding: 8px 14px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: #fff; color: var(--ink-soft);
+        font-size: 0.9rem; font-weight: 600; transition: background .15s, color .15s, border-color .15s;
+      }
+      .chip:hover { border-color: var(--cobalt); color: var(--cobalt-dark); }
+      .chip.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+      .chip .range { opacity: .75; font-weight: 500; }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .btn {
+        min-height: 46px; padding: 10px 18px; border-radius: 12px; border: 1.5px solid transparent;
+        font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+        transition: background .15s, border-color .15s, transform .1s;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-random { background: var(--orange); color: #fff; }
+      .btn-random:hover { background: #ea6608; }
+      .btn-ghost { background: #fff; border-color: var(--line); color: var(--cobalt-dark); }
+      .btn-ghost:hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 308px; gap: 18px; align-items: start; }
+      @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+      .qcard {
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        padding: clamp(18px, 4vw, 30px); box-shadow: 0 10px 32px rgba(21, 94, 239, 0.09);
+      }
+      .qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .qnum {
+        background: var(--cobalt); color: #fff; font-weight: 800; font-size: 0.92rem;
+        padding: 5px 12px; border-radius: 999px;
+      }
+      .qcluster { background: var(--orange-soft); color: #b45309; font-weight: 600; font-size: 0.85rem; padding: 5px 12px; border-radius: 999px; }
+      .qtext { margin: 0; font-size: clamp(1.15rem, 3.4vw, 1.45rem); font-weight: 700; line-height: 1.45; }
+      .qnote { margin: 12px 0 0; font-size: 0.88rem; color: #b45309; background: var(--orange-soft); border-radius: 10px; padding: 9px 12px; line-height: 1.5; display: none; }
+      .qnote.show { display: block; }
+
+      .answer { display: none; margin-top: 18px; border-top: 2px dashed var(--line); padding-top: 16px; }
+      .answer.open { display: block; }
+      .answer h2 { margin: 0 0 10px; font-size: 0.95rem; font-weight: 800; color: var(--cobalt-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+      .answer .line { margin: 0 0 8px; line-height: 1.65; font-size: 1rem; }
+      .answer .line.bullet { padding-left: 20px; position: relative; }
+      .answer .line.bullet::before { content: "•"; position: absolute; left: 4px; color: var(--orange); font-weight: 800; }
+      .answer .line.sub { padding-left: 38px; position: relative; }
+      .answer .line.sub::before { content: "+"; position: absolute; left: 20px; color: var(--cobalt); font-weight: 700; }
+      .answer .line.head { font-weight: 700; margin-top: 14px; }
+      .answer .line.head:first-of-type { margin-top: 0; }
+
+      .qnav { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+      .btn-toggle { background: var(--cobalt); color: #fff; justify-content: center; padding-left: 10px; padding-right: 10px; }
+      .btn-toggle:hover { background: var(--cobalt-dark); }
+      .btn-nav { background: #fff; border-color: var(--line); color: var(--ink); justify-content: center; padding-left: 10px; padding-right: 10px; }
+      .btn-nav:hover { border-color: var(--cobalt); color: var(--cobalt-dark); background: var(--cobalt-soft); }
+      @media (max-width: 520px) {
+        .qnav { gap: 8px; }
+        .qnav .btn { font-size: 0.88rem; padding-left: 6px; padding-right: 6px; }
+      }
+
+      .picker {
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        padding: 18px; box-shadow: 0 10px 32px rgba(21, 94, 239, 0.07);
+      }
+      @media (min-width: 861px) { .picker { position: sticky; top: 16px; } }
+      .picker h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+      .picker p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.5; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 7px; }
+      .grid button {
+        min-height: 44px; border-radius: 11px; border: 1.5px solid var(--line);
+        background: var(--bg-soft); color: var(--ink); font-weight: 700; font-size: 0.95rem;
+        position: relative; transition: background .15s, border-color .15s, color .15s;
+      }
+      .grid button:hover { border-color: var(--cobalt); }
+      .grid button.seen { background: var(--green-soft); border-color: #9fd8bf; color: var(--green); }
+      .grid button.seen::after {
+        content: "✓"; position: absolute; top: 1px; right: 5px; font-size: 0.62rem; font-weight: 800;
+      }
+      .grid button.current { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 4px 14px rgba(21, 94, 239, 0.35); }
+      .grid button.current.seen { background: var(--cobalt); color: #fff; }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .chip, .grid button { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1><span class="accent">Học phần 4</span> — 46 câu</h1>
+      </header>
+
+      <section class="controls" aria-label="Điều khiển">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm theo từ khóa (gõ không dấu cũng được)… ví dụ: luu dan, canh gac" aria-label="Tìm câu hỏi theo từ khóa" autocomplete="off" />
+        </div>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+
+        <div class="chips" id="clusterChips" role="group" aria-label="Lọc theo cụm"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-random" id="randomBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            Bốc câu ngẫu nhiên
+          </button>
+          <button type="button" class="btn btn-ghost" id="toggleAllBtn">Hiện tất cả đáp án</button>
+        </div>
+      </section>
+
+      <div class="layout">
+        <main>
+          <article class="qcard" id="qcard" aria-live="polite">
+            <div class="qmeta">
+              <span class="qnum" id="qNum">Câu 1</span>
+              <span class="qcluster" id="qCluster"></span>
+            </div>
+            <h2 class="qtext" id="qText"></h2>
+            <p class="qnote" id="qNote"></p>
+            <div class="answer" id="answerBox">
+              <h2>Đáp án</h2>
+              <div id="answerBody"></div>
+            </div>
+            <div class="qnav">
+              <button type="button" class="btn btn-toggle" id="toggleAnswerBtn">Mở đáp án</button>
+              <button type="button" class="btn btn-nav" id="prevBtn">← Câu trước</button>
+              <button type="button" class="btn btn-nav" id="nextBtn">Câu tiếp →</button>
+            </div>
+          </article>
+        </main>
+
+        <aside class="picker" aria-label="Chọn câu">
+          <h2>Chọn câu</h2>
+          <p id="pickerHint">Bấm số để nhảy tới câu đó.</p>
+          <div class="grid" id="questionGrid"></div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      var CLUSTERS = [
+        { id: "all", label: "Tất cả", range: "1–46", from: 1, to: 46 },
+        { id: "ak", label: "Súng tiểu liên AK", range: "1–8", from: 1, to: 8 },
+        { id: "ld", label: "Lựu đạn LĐ-01", range: "9–17", from: 9, to: 17 },
+        { id: "tc", label: "Chiến đấu tiến công", range: "18–29", from: 18, to: 29 },
+        { id: "pn", label: "Chiến đấu phòng ngự", range: "30–38", from: 30, to: 38 },
+        { id: "cg", label: "Canh gác", range: "39–46", from: 39, to: 46 }
+      ];
+      var NOTES = {
+        12: "Đề cương có câu 14 hỏi tương tự về bảo quản lựu đạn — ôn cả hai để không sót ý.",
+        14: "Đề cương có câu 12 hỏi tương tự về bảo quản lựu đạn — ôn cả hai để không sót ý.",
+        33: "Câu 34 trùng tiêu đề với câu này nhưng nội dung là đặc điểm của địch khi tiến công.",
+        34: "Tiêu đề trùng câu 33, nhưng nội dung câu này là đặc điểm của địch khi tiến công."
+      };
+      var QUESTIONS = [{"n": 1, "q": "Nêu khái niệm đường ngắm cơ bản, điểm ngắm đúng, đường ngắm đúng súng tiểu liên AK?", "a": ["- Đường ngắm cơ bản là đường thẳng từ mắt người ngắm qua chính giữa mép trên khe thước ngắm đến điểm chính giữa mép trên đầu ngắm.", "- Điểm ngắm đúng là điểm được xác định trước sao cho khi ngắm vào đó để bắn thì quỹ đạo của đường đạn sẽ đi qua điểm định bắn trên mục tiêu.", "- Đường ngắm đúng là đường ngắm cơ bản được dóng vào điểm ngắm đã xác định với điều kiện mặt súng thăng bằng."]}, {"n": 2, "q": "Bắn súng tiểu liên AK, mục tiêu bia số 4, cự li 100m, thước ngắm 3, người bắn xác định điểm ngắm ở đâu? Tại sao?", "a": ["- Bắn súng tiểu liên AK, mục tiêu bia số 4, cự li 100m, thước ngắm 3, người bắn xác định điểm ngắm ở chính giữa mép dưới mục tiêu.", "- Vì đối với mục tiêu bia số 4 ở cự li 100m, mục tiêu sẽ nhỏ, khó xác định điểm ngắm vì vậy người ta lựa chọn thước ngắm số 3, điểm ngắm ở chính giữa mép dưới mục tiêu khi bắn điểm chạm trên mục tiêu sẽ bằng độ cao trung bình của đường đạn tại thước ngắm số 3 là 28cm ( vòng 10)."]}, {"n": 3, "q": "Cấu tạo của súng tiểu liên AK gồm bao nhiêu bộ phận? Kể tên các bộ phận của súng tiểu liên AK?", "a": ["- Cấu tạo: gồm 11 bộ phận", "- Nòng súng", "- Bộ phận ngắm (đầu ngắmvà thước ngắm)", "- Hộp khóa nòng và nắp hộp khóa nòng", "4. Bệ khóa nòng và thoi đẩy", "5. Khóa nòng", "6. Bộ phận cò", "7. Bộ phận đẩy về", "8. Ống dẫn thoi và ốp lót tay (ốp lót tay trên ; ốp lót tay dưới)", "9. Báng súng và tay cầm", "10. Hộp tiếp đạn", "11. Lê"]}, {"n": 4, "q": "Trình bày yếu lĩnh động tác bóp cò khi bắn súng tiểu liên AK?", "a": ["-Trong quá trình bóp cò, đồng thời phải điều chỉnh đường ngắm đúng, phải ngừng thở để người bớt rung động.", "-Ngừng thở theo quy luật của hô hấp là hít vào, thở ra, ngừng thở. Phải ngừng thở trong khoảng trống của hô hấp để ngừng thở được tự nhiên.", "- Dùng phần cuối đốt thứ nhất của ngón trỏ tay phải để bóp cò, mặt trong ngón trỏ không áp sát tay cầm.", "-Bóp cò đều, thẳng về sau theo hướng trục nòng súng cho đến khi đạn nổ."]}, {"n": 5, "q": "Nêu cách chọn thước ngắm đối với súng tiểu liên AK?", "a": ["1. Căn cứ", "- Cự ly bắn", "- Độ cao đường đạn so với điểm ngắm", "- Tính chất của mục tiêu (kích thước, trạng thái)", "- Điểm định bắn trúng trên mục tiêu", "- Điều kiện khí tượng, góc tà", "2. Cách chọn", "- Có 3 cách chọn thường vận dụng là:", "+ Chọn thước ngắm tương ứng với cự ly bắn", "+ Chọn thước ngắm lớn hơn cự ly bắn", "+ Chọn thước ngắm nhỏ hơn cự ly bắn"]}, {"n": 6, "q": "Nêu ý nghĩa tập ngắm bia chỉ đỏ, ngắm trúng, ngắm chụm?", "a": ["- Tập ngắm bia chỉ đỏ, ngắm trúng, ngắm chụm là bài tập đầu tiên trong hệ thống các bài tập bắn súng bộ binh, nhằm giúp người bắn bước đầu làm quen với các thao tác ngắm bắn.", "- Biết vận dụng những kiến thức về lý thuyết ngắm bắn vào một bài tập cụ thể trong điều kiện mục tiêu nhỏ, cự ly gần.", "- Việc rèn luyện kỹ năng ngắm bia chỉ đỏ, ngắm chụm, trúng sẽ giúp người học phân biệt được ngắm đúng, ngắm sai, từng bước nâng dần trình độ ngắm nhanh, ngắm chính xác làm cơ sở cho luyện tập các bài bắn đạt kết qủa tốt."]}, {"n": 7, "q": "Nêu những yếu tố ảnh hưởng của ngắm sai đến kết quả bắn. Cho ví dụ?", "a": ["1. Lấy sai đường ngắm cơ bản.", "- Đường ngắm cơ bản sai thực chất là sai lệch về góc bắn, sự sai lệch này ảnh hưởng rất lớn đến trúng đích của phát bắn.", "- Ví dụ: Nếu điểm chính giữa mép trên đầu ngắm thấp (hoặc cao) hơn điểm chính giữa mép trên khe ngắm, thì điểm chạm trên mục tiêu sẽ thấp (hoặc cao) hơn điểm định bắn trúng.", "2. Mặt súng nghiêng.", "3. Lấy sai điểm ngắm ( sai đường ngắm đúng )"]}, {"n": 8, "q": "Trình bày yếu lĩnh động tác lấy thước ngắm đối với súng tiểu liên AK?", "a": ["- Trường hợp lấy thước ngắm ban ngày: Tay phải dùng ngón trỏ và ngón cái bóp then hãm cữ thước ngắm, xê dịch cho mép trước cữ thước ngắm khớp vào vạch khấc thước ngắm định lấy.", "- Trường hợp lấy thước ngắm ban đêm: bóp then hãm cữ kéo về sau hết cữ đẩy lên nghe tiếng “Tách” là thước ngắm п hoặc D. Từ thước ngắm п hoặc D bóp then hãm rồi đẩy nhẹ về trước thả then hãm ra, đẩy nhẹ về trước thấy bị mắc hay có tiếng kêu “Tách”. Tiếp tục động tác như vậy lần thứ hai ta được thước ngắm 1. Từ thước ngắm 1 trở lên cứ mỗi lần điều chỉnh then hãm cữ thước ngắm về trước là tăng một thước ngắm."]}, {"n": 9, "q": "Trình bày tính năng, tác dụng, số liệu kỹ thuật của lựu đạn LĐ-01?", "a": ["- Lựu đạn LĐ-01 được trang bị cho từng người trong chiến đấu, dùng để sát thương sinh lực và phá huỷ các phương tiện chiến đấu của đối phương bằng các mảnh văng và áp lực khí thuốc.", "- Tính năng, số liệu kỹ thuật", "- Khối lượng toàn bộ: 365 - 400g.", "- Khối lượng thuốc nổ: 125 - 135g.", "- Chiều cao lựu đạn: 88mm.", "- Đường kính thân lựu đạn: 57mm.", "- Thời gian cháy chậm: 3,2 - 4,2 giây.", "- Bán kính sát thương: 5-6m."]}, {"n": 10, "q": "Trình bày tính năng, cấu tạo của thân lựu đạn và thuốc nhồi lựu đạn LĐ-01?", "a": ["- Thân lựu đạn", "+ Tác dụng: Liên kết các bộ phận, khi nổ tạo thành mảnh văng sát thương sinh lực địch.", "+ Cấu tạo: Vỏ bằng thép mỏng, gồm 2 nửa khối hình cầu ghép và hàn lại với nhau, mặt ngoài trơn nhẵn, sơn xanh ô lưu, mặt trong có khía để khi nổ tạo nhiều mảnh văng, bên trong rỗng để nhồi thuốc nổ. Đầu có ren để liên kết bộ phận gây nổ.", "- Thuốc nhồi", "+ Tác dụng: Khi nổ tạo thành sức ép khí thuốc phá vỡ vỏ lựu đạn thành những mãnh nhỏ, tiêu diệt phá huỷ mục tiêu", "+ Cấu tạo: Là hỗn hợp thuốc nổ được đúc theo tỷ lệ 40% TNT và 60% glyxeryl."]}, {"n": 11, "q": "Trình bày chuyển động nổ của lựu đạn LĐ-01?", "a": ["- Lúc bình thường:  Chốt an toàn giữ không cho cần bẩy bật lên, cần bẩy đè búa và kim hoả ngả về sau thành thế giương.", "- Khi ném lựu đạn: Rút chốt an toàn, ném lựu đạn đi, cần bẩy bật lên rời khỏi tai giữ, lò xo búa đẩy búa và kim hoả đập về phía trước đập vào hạt lửa, hạt lửa phát lửa đốt cháy liều giữ chậm cháy từ 3,2 - 4,2 giây thì phụt lửa vào gây nổ kíp, kíp nổ gây nổ lựu đạn."]}, {"n": 12, "q": "Trình bày quy định khi sử dụng lựu đạn, nguyên tắc bảo quản giữ gìn lựu đạn ?", "a": ["- Quy định khi sử dụng lựu đạn:", "- Cấm sử dụng lựu đạn thật để huấn luyện, luyện tập.- Không dùng lựu đạn tập có nổ hay không nổ để đùa nghịch.- Khi tập không được ném lựu đạn vào nhau.", "- Nguyên tắc bảo quản giữ gìn lựu đạn.", "- Lưu đạn phải để nơi khô ráo, thoáng gió, không để lẫn với các loại đạn, thuốc nổ, hay chất dễ cháy. - Không để rơi và va chạm mạnh.  - Khi mang, đeo lựu đạn: không được móc mỏ vịt vào thắt lưng, không rút chốt an toàn."]}, {"n": 13, "q": "Trình bày tính năng cấu tạo bộ phận gây nổ của lựu đạn LĐ-01?", "a": ["- Bộ phận gây nổ", "+ Tác dụng: Để giữ an toàn và gây nổ lựu đạn", "+ Cấu tạo:", "- * Thân bộ phận gây nổ: Để chứa đầu cần bẩy, kim hoả, lò xo kim hoả, chốt an toàn, phía dưới có vòng ren để liên kết với thân lựu đạn.", "- * Kim hoả và lò xo kim hoả: Để đập vào hạt lửa phát lửa gây nổ kíp", "- * Kíp", "- * Hạt lửa", "- * Thuốc cháy chậm", "- * Cần bẩy (mỏ vịt)", "- * Chốt an toàn, vòng kéo chốt an toàn"]}, {"n": 14, "q": "Trình bày nguyên tắc bảo quản, giữ gìn lựu đạn LĐ - 01?", "a": ["- Để ở nơi khô ráo thoáng mát, tránh để gần lửa và nơi ẩm ướt, tránh phơi ra ánh nắng.", "- Không để lựu đạn lẫn với các loại đạn, thuốc nổ, vật dễ cháy khác đề phòng lựu đạn nổ làm ảnh hưởng đến vũ khí và đồ vật dễ cháy, ngược lại cũng đề phòng các vật cháy nổ khác ảnh hưởng đến lựu đạn.", "- Lựu đạn khi chưa dùng tuyệt đối cấm mở phòng ẩm (giấy, bao ni lông hoặc hộp nhựa).", "- Khi mang đeo lựu đạn phải làm đúng quy định mang đeo của bộ đội, không được móc cần bẩy (mỏ vịt) trực tiếp vào thắt lưng. Không để rơi, va chạm mạnh để bảo đảm an toàn và giữ được chất lượng của lựu đạn."]}, {"n": 15, "q": "Tư thế đứng, quỳ ném lựu đạn vận dụng trong trường hợp nào?", "a": ["- Đứng ném lựu đạn thường vận dụng trong trường hợp địa hình có vật che đỡ, che khuất cao ngang tầm ngực bảo đảm an toàn cho người. Trong huấn luyện ném theo khẩu lệnh của người chỉ huy.", "- Động tác quỳ ném thường vận dụng trong trường hợp địa hình có vật che đỡ, che khuất cao ngang thắt lưng. Trong huấn luyện ném theo khẩu lệnh của người chỉ huy."]}, {"n": 16, "q": "Trình bày ý nghĩa điều kiện ném lựu đạn bài 1?", "a": ["- Bài 1 tập ném lựu đạn xa trúng đích là bài ném cơ bản rèn luyện cho người học thể lực và kỹ thuật ném lựu đạn chính xác vào mục tiêu ở cự ly xa bằng các tư thế khác nhau. Luyện tập và ném tốt bài ném này là cơ sở rèn luyện kỹ năng, thể lực cũng như tâm lý nhằm vận dụng có hiệu quả vào luyện tập các bài ném sau khó hơn đồng thời phục vụ cho huấn luyện và chiến đấu sau này"]}, {"n": 17, "q": "Trình bày khu vực kiểm tra và cự ly trong điều kiện ném lựu đạn?", "a": ["1. Khu vực kiểm tra", "- Kẻ 3 vòng tròn đồng tâm; vòng 1 bán kính 1m, vòng 2 bán kính 2m, vòng 3 bán kính 3m. Từ tâm vòng tròn kẻ 1 đường trục hướng ném và vạch 3 đường ngang chia đường trục thành 3 khoảng 25m, 30m, 35m và cắm 1 bia số 10 ở tâm của 3 vòng tròn.", "2. Cự ly", "- Tư thế nằm 25m", "- Tư thế quỳ 30m", "- Tư thế đứng 35m"]}, {"n": 18, "q": "Nêu nhiệm vụ của từng người trong chiến đấu tiến công?", "a": ["- Từng người trong chiến đấu tiến công có thể được giao một số nhiệm vụ sau:", "1. Đánh địch trong ụ súng (có nắp hoặc không có nắp).", "2. Đánh địch trong chiến hào, giao thông hào, hầm ngầm.", "3. Đánh xe tăng, xe thiết giáp địch.", "4. Đánh tên địch, tốp địch ngoài công sự.", "5. Đánh lô cốt địch.", "6. Đánh địch ở hệ thống tòa nhà cao tầng, đô thi.", "- Trong một số trường hợp có thể được giao nhiệm vụ đánh 2 đến 3 mục tiêu xuất hiện cùng một lúc."]}, {"n": 19, "q": "Nêu yêu cầu chiến thuật của từng người trong chiến đấu tiến công?", "a": ["- Từng người trong chiến đấu tiến công có 6 yêu cầu chiến thuật gồm:", "- Bí mật, bất ngờ, tinh khôn mưu mẹo.", "- Dũng cảm, linh hoạt, kịp thời.", "3. Phát hiện và lợi dụng sơ hở hiểm yếu của địch, tiếp cận tiêu diệt địch.", "4. Độc lập chiến đấu, chủ động hiệp đồng, liên tục chiến đấu.", "5. Phát huy hiệu quả vũ khí trang bị, tiêu diệt địch, tiết kiệm đạn.", "6. Đánh nhanh, sục sạo kỹ, vừa đánh vừa địch vận."]}, {"n": 20, "q": "Nêu đặc điểm của ụ súng khi địch xây dựng, bố trí ụ súng trong trận địa phòng ngự?", "a": ["- Ụ súng thường làm bằng  gỗ, đắp bằng bao đất hoặc gạch đá, hoặc được lằm bằng bê tông cốt thép, khung sắt lắp ghép", "-Có nắp hoặc không có nắp, cấu trúc theo kiểu nửa chìm nửa nổi", "- Có các lỗ bắn quay ra các hướng, cửa ra vào nối với giao thông hào", "- Ụ súng được nối liền với nhau bằng hệ thống hào, bên cạnh ụ súng có thể có các vị trí bắn kề hào.", "- Lực lượng địch trong mỗi ụ súng có từ 1 đến 2 tên.", "- Ụ súng được bố trí ở phía trước trận địa phòng ngự, có giá trị"]}, {"n": 21, "q": "Nêu nguyên tắc hành động của chiến sĩ trước khi vận động và khi vận động tiếp cận tiêu diệt địch?", "a": ["+ Trước khi vận động:", "- Quan sát nắm chắc mục tiêu phải đảm nhiệm tiêu diệt", "- Vị trí triển khai bắn, đường vận động, đặc điểm địa hình, cách vận động", "- Bảo đảm bí mật, bất ngờ, cách nghi binh, lừa địch.", "+ Khi vận động:", "- Phải luôn quan sát địch, triệt để lợi dụng địa hình, địa vật, thời tiết, tiếng động vận động.", "- Bảo đảm hành động được nhanh chóng, bí mật, an toàn đến đúng mục tiêu quy định."]}, {"n": 22, "q": "Nêu nguyên tắc hành động của chiến sĩ trong quá trình vận động, khi đến vị trí xác định và xung phong đánh chiếm mục tiêu, tiêu diệt địch?", "a": ["+ Trong quá trình vận động phải giữ đúng đường tiến, hướng tiến, sẵn sàng chiến đấu, tìm mọi cách đến sát mục tiêu được phân công.", "+ Khi đến vị trí đã định: Phải nhanh chóng chuẩn bị súng đạn, lựu đạn, thủ pháo, thuốc nổ…", "- Xung phong đánh chiếm mục tiêu: Căn cứ vào cách đánh đã xác định, nắm chắc địch, địa hình, bạn, nắm chắc thời cơ bất ngờ dùng lựu đạn, bộc phá, vũ khí xông lên tiêu diệt gọn quân địch. Quá trình xung phong vừa tiêu diệt địch, bảo vệ mình vừa chi viện cho đồng đội."]}, {"n": 23, "q": "Nêu đặc điểm của địch khi ở chiến hào, giao thông hào bố trí trong trận địa phòng ngự?", "a": ["- Các đường hào trong trận địa của địch nối liền các ụ súng, lô cốt với nhau có nắp hoặc không có nắp.", "- Đường hào thường gấp khúc thành từng đoạn, có chiều dài từ 5 đến 7m tạo thành các ngách hào, ngã ba hào.", "-Trên thành hào bố trí các công sự bắn hướng ra ngoài trận địa.", "- Ở đô thị: Địch thường xây dựng các đoạn hào nổi bằng bao cát, bê tông, vật có kiến trúc kiên cố, cũng có thể lợi dụng hệ thống thoát nước nối tới các vị trí bắn, các căn nhà, khu phố."]}, {"n": 24, "q": "Nêu đặc điểm chung của xe tăng, xe thiết giáp và đặc điểm của xe tăng, xe thiết giáp được bố trí bên trong trận địa phòng ngự?", "a": ["- Đặc điểm chung của xe tăng, xe bọc thép là có vỏ thép dày, hỏa lực mạnh, sức cơ động cao, tầm quan sát hạn chế, khi ta tiếp cận dễ bị tiêu diệt.", "- Xe tăng, xe bọc thép trong trận địa phòng ngự thường bố trí công sự nửa chìm, nửa nổi hoặc đắp đất, xếp bao cát tạo thành công sự nổi, có thể có lưới chống đạn B41, bên cạnh xe có các ụ súng chiến đấu bảo vệ."]}, {"n": 25, "q": "Nêu thủ đoạn của xe tăng, xe thiết giáp địch khi được bố trí bên ở trong trận địa phòng ngự?", "a": ["- Khi chưa bị tiến công: Địch có thể bố trí lực lượng trong xe lợi dụng hệ thống kính quang học (hồng ngoại) để quan sát phát hiện ta cả ngày và đêm.", "- Khi bị tiến công: Xe tăng, xe bọc thép sử dụng hỏa lực ngăn chặn ta từ xa, khi các mục tiêu phía trước bị tiêu diệt, xe tăng, xe bọc thép có thể cơ động cùng bộ binh phản kích."]}, {"n": 26, "q": "Nêu cánh đánh của người chiến sĩ để tiêu diệt xe tăng, xe thiết giáp quân địch?", "a": ["- Trước khi đánh: Phải quan sát địa hình xung quanh, loại xe, lực lượng địch trên xe và xung quanh xe, bố trí hoặc hướng vận động của xe, nơi sơ hở của địch. Căn cứ vào vũ khí trang bị của mình để xác định cách đánh.", "- Lợi dụng địa hình địa vật kín đáo, nơi sơ hở của địch bí mật đến gần, đột nhiên nổ súng tiêu diệt bộ binh trên xe hoặc xung quanh xe, rồi nhanh chóng dùng thuốc nổ thủ pháo, mìn, lựu đạn chống tăng phá hủy xe.", "- Trường hợp bị lộ hoặc khó đến gần xe, thì phải tìm mọi cách nghi binh lừa địch, rồi vòng sang hướng khác hoặc phía sau.", "- Nếu có B41 thì lợi dụng địa hình, địa vật kín đáo, bí mật tiếp cận đến khoảng cách thích hợp bắn phá hủy xe."]}, {"n": 27, "q": "Nêu thủ đoạn đối phó của tên địch, tốp địch với quân ta khi đang tổ chức tại trận địa phòng ngự?", "a": ["- Khi chưa bị ta tiến công địch luôn quan sát, cảnh giới trên các hướng phát hiện ta từ xa những nơi nghi ngờ có lực lượng của ta.", "- Khi bị ta tiến công địch nhanh chóng triển khai đội hình, lợi dụng trận địa, địa hình chống trả quyết liệt.", "- Khi các mục tiêu bị tiêu diệt địch từng bước cơ động về phía sau dưới sự chi viện của hỏa lực hoặc lợi dụng địa hình có lợi để ngăn chặn đối phương, chờ lực lượng đến ứng cứu, giải tỏa."]}, {"n": 28, "q": "Nêu cánh đánh của người chiến sĩ khi tiến công để tiêu diệt tên địch, tốp địch ngoài công sự?", "a": ["- Trước khi đánh: Phải xác định vị trí, hướng hoạt động của mục tiêu, địa hình địa vật xung quanh và tình huống cụ thể để xác định cách đánh cho thích hợp.", "- Nếu địa hình kín đáo, bí mật vận động bên sườn, sau lưng mục tiêu, dùng lựu đạn, thủ pháo, bắn gần tiêu diệt địch.", "- Nếu địa hình trống trải, khéo léo nghi binh lừa địch, thu hút chúng về một hướng, rồi bí mật luồn qua huống khác nhanh chóng vận động đến bên sườn, sau lưng mục tiêu, tiêu diệt địch.", "- Chú ý: Luôn quan sát theo dõi đề phòng mục tiêu di chuyển."]}, {"n": 29, "q": "Nêu những nội dung của chiến sĩ cần hiểu rõ khi nhận nhiệm vụ chiến đấu tiến công?", "a": ["- Khi nhận nhiệm vụ phải nghe rõ, nhớ kỹ, nhận đầy đủ, chính xác. Nếu chưa rõ thì phải hỏi lại để người chỉ huy bổ sung cho đầy đủ. Nội dung gồm:", "- Đặc điểm mục tiêu phải đánh chiếm.", "- Nhiệm vụ của tiểu đội, cách đánh.", "- Nhiệm vụ cụ thể của từng chiến sĩ.", "- Ký, tín, ám hiệu liên lạc và báo cáo.", "- Đồng đội có liên quan.", "- Thời gian hoàn thành công tác chuẩn bị."]}, {"n": 30, "q": "Nêu yêu cầu chiến thuật của từng người trong chiến đấu phòng ngự?", "a": ["- Từng người trong chiến đấu phòng ngự có 5 yêu cầu chiến thuật", "- Có quyết tâm chiến đấu cao, chuẩn bị đánh địch chu đáo, bảo đảm đánh địch dài ngày.", "- Xây dựng công sự chiến đấu vững chắc, ngày càng kiên cố, nguỵ trang bí mật.", "- Thiết bị bắn chu đáo, phát huy được hoả lực ngăn chặn và tiêu diệt được địch trên các hướng", "- Hiệp đồng chặt chẽ với đồng đội tạo thành thế liên hoàn đánh địch.", "- Kiên cường, mưu trí, dũng cảm, chủ động, kiên quyết giữ vững trận địa đến cùng."]}, {"n": 31, "q": "Nhiệm vụ của từng người trong chiến đấu phòng ngự là gì?", "a": ["- Trong chiến đấu phòng ngự, chiến sĩ có nhiệm vụ cùng với tổ, tiểu đội đảm nhiệm các nhiệm vụ sau:", "- Dựa vào công sự, trận địa tiêu diệt và đánh bại địch tiến công ở phía trước, bên sườn và phía sau trận địa phòng ngự.", "- Đánh địch đột nhập.", "- Tham gia làm nhiệm vụ đánh địch vòng ngoài.", "- Ngoài ra chiến sĩ còn nhiệm vụ tham gia tuần tra, canh gác,…trong trận địa phòng ngự."]}, {"n": 32, "q": "Nêu những nội dung của chiến sĩ cần hiểu rõ khi nhận nhiệm vụ chiến đấu phòng ngự?", "a": ["- Hiểu rõ nhiệm vụ", "- Chiến sĩ thường nhận nhiệm vụ ở thực địa, khi nhận nhiệm vụ phải kết hợp nhìn, nghe để nhớ kĩ. Nếu chưa rõ phải hỏi lại để cấp trên bổ sung cho hoàn chỉnh.", "- Nội dung gồm:", "- Phương hướng, vật chuẩn, đặc điểm địa hình nơi phòng ngự", "- Địch ở đâu, có thể tiến công từ hướng nào, đường nào, bằng phương tiện gì, thời gian địch có thể tiến công. Lực lượng, thủ đoạn, hành động của địch khi tiến công.", "- Phạm vi quan sát và tiêu diệt địch….yêu cầu nhiệm vụ được giao. Mục đích, ý nghĩa nơi phải giữ.", "- Bạn có liên quan (bên phải, bên trái là ai, phạm vi quan sát và diệt địch của họ ở đâu….), cách liên lạc, báo cáo với cấp trên (kí hiệu, tín hiệu, ám hiệu hiệp đồng, báo cáo)", "- Mức độ công sự, nguỵ trang, vật chất cần phải chuẩn bị, thời gian hoàn thành và thời gian sẵn sàng đánh địch."]}, {"n": 33, "q": "Đồng chí trình bày đặc điểm của địch trước khi tiến công?", "a": ["- Trước khi tiến công Địch thường sử dụng các lực lượng, phương tiện trinh sát từ trên không kết hợp với biệt kích, thám báo, bọn phản động nội địa mặt đất để phát hiện ta. Sử dụng hoả lực của máy bay, pháo binh đánh phá mãnh liệt với cường độ cao, liên tục, dài ngày vào trận địa phòng ngự của ta."]}, {"n": 34, "q": "Đồng chí trình bày đặc điểm của địch trước khi tiến công ?", "a": ["- Đặc điểm của địch khi tiến công:", "- Khi tiến công: Hoả lực các loại bắn vào các trận địa phía sau. Bộ binh, xe tăng, xe bọc thép thực hành xung phong vào trận địa phòng ngự của ta. Khi xung phong, xe tăng, xe bọc thép dẫn dắt bộ binh hoặc dừng lại ở tuyến xuất phát tiến công dùng hoả lực chi viện trực tiếp cho bộ binh xung phong.", "- Khi chiếm được một phần trận địa, địch lợi dụng địa hình, địa vật, công sự giữ chắc nơi đã chiếm, đồng thời nhanh chóng cơ động lực lượng từ phía sau lên tiếp tục phát triển vào chiều sâu trận địa phòng ngự của ta."]}, {"n": 35, "q": "Đồng chí trình bày nguyên tắc hành động của chiến sĩ khi địch chuẩn bị tiến công?", "a": ["- Khi địch trinh sát, hành động của từng chiến sĩ phải bí mật. Nghiêm chỉnh chấp hành các qui định trong chiến đấu cả ban ngày và ban đêm.", "- Khi địch dùng hỏa lực bắn vào trận địa phòng ngự phải triệt để lợi dụng công sự trận địa để ẩn nấp tránh sát thương.", "- Sau mỗi đợt đánh phá của địch từng chiến sĩ phải tranh thủ sửa chữa lại công sự, vật cản.", "- Trường hợp làm nhiệm vụ quan sát hay trực chiến của tiểu đội, phải lợi dụng công sự trận địa, tăng cường quan sát phát hiện địch và kịp thời báo cáo với cấp trên.", "- Nếu địch tập kích hoá học phải sử dụng khí tài để phòng, chống."]}, {"n": 36, "q": "Đồng chí trình bày nguyên tắc hành động của chiến sĩ khi địch tiến công?", "a": ["- Hành động của từng chiến sĩ:", "- Nắm chắc thời cơ cơ động ra vị trí chiến đấu, củng cố công sự trận địa, nắm chắc hành động của địch.", "- Khi địch đến gần, bất ngờ nổ súng, sử dụng lựu đạn, nổ mìn tiêu diệt địch; trước hết tiêu diệt những tốp địch, tên địch gần nhất, những tên chỉ huy, thông tin, những tên sử dụng súng máy, súng phóng lựu.", "- Quá trình chiến đấu phải nắm chắc địch, vận dụng linh hoạt các biện pháp nghi binh, lừa địch, thay đổi vị trí bắn để đánh địch trên các hướng.", "- Trường hợp địch đánh vào trận địa phòng ngự của đồng đội, phải hiệp đồng chặt chẽ, chi viện hỗ trợ cho đồng đội tiêu diệt địch."]}, {"n": 37, "q": "Đồng chí trình bày nguyên tắc hành động của chiến sĩ khi đánh địch đột nhập một phần trận đia?", "a": ["- Trường hợp địch đánh chiếm được một phần trận địa, phải dựa vào công sự kiên quyết bám trụ giữ vững những công sự, phạm vi còn lại, dùng vũ khí đánh gần tiêu diệt địch, ngăn chặn không cho địch phát triển.", "- Báo cáo cấp trên, sau đó phối hợp chặt chẽ với đồng đội khôi phục lại trận địa.", "- Khi được lệnh đánh địch đột nhập phải nắm chắc nhiệm vụ, ý định của cấp trên, bí mật vận động đúng đường, vào đúng vị trí, đúng thời gian quy định.", "- Nắm chắc thời cơ hiệp đồng cùng đồng đội xung phong bắn găm, bắn gần, đâm lê, đánh báng tiêu diệt địch đột nhập khôi phục lại trận địa đã mất."]}, {"n": 38, "q": "Đồng chí trình bày nguyên tắc hành động của chiến sĩ sau mỗi đợt địch tiến công thất bại?", "a": ["- Hành động của từng chiến sĩ:", "- Khi phát hiện địch rút chạy phải kiên quyết dùng hỏa lực của mình phối hợp chặt chẽ với đồng đội bắn truy kích tiêu diệt địch trong tầm bắn hiệu quả.", "- Phán đoán thủ đoạn tiến công mới của địch để bổ sung cách đánh.", "- Chủ động cứu chữa thương binh.", "- Củng cố công sự trận địa, bổ sung vật chất, báo cáo cấp trên, sẵn sàng đánh địch tiến công tiếp theo."]}, {"n": 39, "q": "Nhiệm vụ của từng người khi làm nhiệm vụ canh gác (cảnh giới)?", "a": ["- Khi đơn vị trú quân hoặc trong quá trình chiến đấu làm chủ trận địa…. Chiến sĩ có thể được cấp trên phái ra làm nhiệm vụ canh gác.", "- Nhiệm vụ chủ yếu khi canh gác là bảo đảm an toàn cho đơn vị", "- Phát hiện, ngăn chặn quân địch để đơn vị xử trí", "- Kiểm tra những người lạ mặt, những hiện tượng làm lộ bí mật của đơn vị."]}, {"n": 40, "q": "Các yêu cầu của chiến sĩ từng người làm nhiệm vụ canh gác (cảnh giới)?", "a": ["1. Hiểu rõ nhiệm vụ làm đúng chức trách.", "2. Nắm vững tình hình địch, ta, địa hình, nhân dân trong khu vực canh gác.", "3. Luôn cảnh giác sẵn sàng chiến đấu.", "4. Phát hiện và xử trí các tình huống chính xác kịp thời.", "5. Luôn giữ vững liên lạc với cấp trên và đồng đội.", "6. không rời vị trí canh gác khi chưa có lệnh."]}, {"n": 41, "q": "Sau khi nhận nhiệm vụ canh gác, người chiến sĩ phải chọn vị trí như thế nào?", "a": ["- Chọn vị trí canh gác phải căn cứ vào tình hình địch, địa hình, nhân dân, nhiệm vụ của mình để chọn nơi canh gác cho thích hợp.", "- Chỉ chọn trong phạm vi khu vực canh gác cấp trên chỉ định canh gác.", "- Vị trí canh gác phải nhìn thấy được xa và rộng, nhưng phải bảo đảm kín đáo, địch khó phát hiện được ta.", "- Có nhiều vị trí canh gác dự bị tiện cơ động.", "- Tiện cải tạo địa hình địa vật làm công sự chiến đấu.", "- Nơi tiện liên lạc với chỉ huy và đồng đội.", "- Sau khi chọn vị trí canh gác xong báo cáo lên cấp trên trước khi bắt đầu xây dựng, canh gác."]}, {"n": 42, "q": "Hành động của chiến sĩ thực hành canh gác.", "a": ["-  Luôn ở tư thế sẵn sàng chiến đấu, khéo léo lợi dụng địa hình, địa vật.", "-  Xem xét nghe ngóng mọi hiện tượng nghi ngờ về địch, trước mặt và xung quanh.", "- Chú ‎ý theo dõi những địa hình, địa vật thay đổi, những nơi địch dễ lợi dụng đến gần hoặc vượt qua nơi canh gác.", "- Theo dõi những người lạ mặt đi lại trong phạm vi khu vực canh gác."]}, {"n": 43, "q": "Hành động của chiến sĩ khi hoàn thành nhiệm vụ canh gác?", "a": ["- Trong quá trình bàn giao gác nếu có công việc gì sảy ra phải tự mình giải quyết, hoặc cùng với đồng đội mới giải quyết.", "- Bàn giao tình hình địch, những nơi đặc biệt chú ý, nhiệm vụ, mật hiệu, liên lạc báo cáo", "- Kiểm tra súng, tháo đạn, theo đoạn đường kín đáo vào phân đội.", "- Khi về phải báo cáo tình hình khi làm nhiệm vụ cho cấp trên biết."]}, {"n": 44, "q": "Hành động của chiến sĩ khi làm nhiệm vụ canh gác gặp phân đội ra vào khu vực đóng quân?", "a": ["- Khi gặp phân đội ra vào khu vực đóng quân phải theo dõi hành động, kịp thời báo cáo.", "- Kiểm tra mật hiệu, số lượng, tên (mật danh) người chỉ huy và phiên hiệu đơn vị, thời gian đi và về, cách trang bị ngụy trang.", "- Kiểm tra phải ở tư thế sẵn sàng chiến đấu, nếu đúng phân đội của ta thì cho đi, nếu nghi ngờ thì giữ lại, báo cáo cấp trên giải quyết."]}, {"n": 45, "q": "Sau khi nhận nhiệm vụ canh gác Chiến sĩ phải hiểu rõ những nội dung nào?", "a": ["- Phạm vi khu vực trú quân của đơn vị.", "- Địa hình đường xá, đi lại.", "- Địch ở đâu có thể đến bằng đường nào, hướng nào.", "- Nơi tuần tra canh gác của đồng đội và đơn vị bạn có liên quan.", "- Vị trí, phạm vi canh gác, đường đi đường về và thời gian canh gác.", "- Tình hình về địch, có nhiệm vụ gì đối với người trong đơn vị hoặc đơn vị bạn ra vào vọng gác.", "- Những tình huống xảy ra và cách xử trí.", "- Khi có đồng đội tuần tra đi qua hoặc đồng đội đến thay thế gác phải làm gì.", "- Những dấu hiệu riêng và cách giữ vững thông tin liên lạc với người chỉ huy trong khi canh gác."]}, {"n": 46, "q": "Hành động của chiến sĩ Khi phát hiện có người qua lại khu vực canh gác?", "a": ["- Khi có người qua lại phải quan sát hành động, thái độ của người đó ( chú ý đề phòng bọn biệt kích thám báo cải trang) để đến gần, kiểm tra.", "- Khi kiểm tra phải ở tư thế sẵn sàng chiến đấu.", "- Nếu nghi ngờ phải giữ lại báo cáo lên trên giải quyết."]}];
+
+      var state = {
+        current: 1,
+        filter: "all",
+        revealed: {}
+      };
+
+      function clusterOf(n) {
+        for (var i = 1; i < CLUSTERS.length; i++) {
+          if (n >= CLUSTERS[i].from && n <= CLUSTERS[i].to) return CLUSTERS[i];
+        }
+        return CLUSTERS[0];
+      }
+      function filteredNumbers() {
+        var c = null;
+        for (var i = 0; i < CLUSTERS.length; i++) if (CLUSTERS[i].id === state.filter) c = CLUSTERS[i];
+        var out = [];
+        for (var n = c.from; n <= c.to; n++) out.push(n);
+        return out;
+      }
+      function questionByNum(n) {
+        for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].n === n) return QUESTIONS[i];
+        return null;
+      }
+      function normalize(s) {
+        return s.toLowerCase()
+          .replace(/đ/g, "d")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ").trim();
+      }
+      QUESTIONS.forEach(function (q) {
+        q._search = normalize("cau " + q.n + " " + q.q + " " + q.a.join(" "));
+      });
+
+      var els = {
+        chips: document.getElementById("clusterChips"),
+        grid: document.getElementById("questionGrid"),
+        qNum: document.getElementById("qNum"),
+        qCluster: document.getElementById("qCluster"),
+        qText: document.getElementById("qText"),
+        qNote: document.getElementById("qNote"),
+        answerBox: document.getElementById("answerBox"),
+        answerBody: document.getElementById("answerBody"),
+        toggleAnswerBtn: document.getElementById("toggleAnswerBtn"),
+        toggleAllBtn: document.getElementById("toggleAllBtn"),
+        searchInput: document.getElementById("searchInput"),
+        searchResults: document.getElementById("searchResults"),
+        pickerHint: document.getElementById("pickerHint")
+      };
+
+      function renderChips() {
+        els.chips.innerHTML = "";
+        CLUSTERS.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (state.filter === c.id ? " active" : "");
+          b.setAttribute("aria-pressed", state.filter === c.id ? "true" : "false");
+          b.innerHTML = "";
+          b.appendChild(document.createTextNode(c.label + " "));
+          var r = document.createElement("span");
+          r.className = "range";
+          r.textContent = "· " + c.range;
+          b.appendChild(r);
+          b.addEventListener("click", function () {
+            state.filter = c.id;
+            var nums = filteredNumbers();
+            if (nums.indexOf(state.current) === -1) state.current = nums[0];
+            render();
+          });
+          els.chips.appendChild(b);
+        });
+      }
+
+      function renderGrid() {
+        els.grid.innerHTML = "";
+        filteredNumbers().forEach(function (n) {
+          var q = questionByNum(n);
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = n;
+          b.title = "Câu " + n + ". " + q.q;
+          b.setAttribute("aria-label", "Câu " + n + (state.revealed[n] ? " (đã mở đáp án)" : ""));
+          if (state.revealed[n]) b.classList.add("seen");
+          if (n === state.current) {
+            b.classList.add("current");
+            b.setAttribute("aria-current", "true");
+          }
+          b.addEventListener("click", function () { goTo(n, true); });
+          els.grid.appendChild(b);
+        });
+        var c = clusterOf(state.current);
+        els.pickerHint.textContent = state.filter === "all"
+          ? "Bấm số để nhảy tới câu đó."
+          : "Đang lọc cụm " + c.label + " (câu " + c.range + "). Bấm số để nhảy tới câu đó.";
+      }
+
+      function renderAnswer(q) {
+        els.answerBody.innerHTML = "";
+        q.a.forEach(function (line) {
+          var p = document.createElement("p");
+          var text = line.trim();
+          var cls = "line";
+          if (/^[-–]\s*/.test(text)) { cls += " bullet"; text = text.replace(/^[-–]\s*/, ""); }
+          else if (/^\+\s*/.test(text)) { cls += " sub"; text = text.replace(/^\+\s*/, ""); }
+          else if (/^\*\s*/.test(text)) { cls += " sub"; text = text.replace(/^\*\s*/, ""); }
+          else if (/^\d+[.)]\s/.test(text)) { cls += " bullet"; }
+          else if (text.length <= 60 && !/[.:;,]$/.test(text)) { cls += " head"; }
+          p.className = cls;
+          p.textContent = text;
+          els.answerBody.appendChild(p);
+        });
+      }
+
+      function revealedCount() {
+        var c = 0;
+        for (var k in state.revealed) if (state.revealed[k]) c++;
+        return c;
+      }
+
+      function render() {
+        var q = questionByNum(state.current);
+        var open = !!state.revealed[state.current];
+        els.qNum.textContent = "Câu " + q.n + " / 46";
+        els.qCluster.textContent = clusterOf(q.n).label;
+        els.qText.textContent = q.q;
+        if (NOTES[q.n]) {
+          els.qNote.textContent = NOTES[q.n];
+          els.qNote.className = "qnote show";
+        } else {
+          els.qNote.className = "qnote";
+          els.qNote.textContent = "";
+        }
+        renderAnswer(q);
+        els.answerBox.className = "answer" + (open ? " open" : "");
+        els.toggleAnswerBtn.textContent = open ? "Ẩn đáp án" : "Mở đáp án";
+        var count = revealedCount();
+        els.toggleAllBtn.textContent = count === 46 ? "Ẩn tất cả đáp án" : "Hiện tất cả đáp án";
+        renderChips();
+        renderGrid();
+      }
+
+      function goTo(n, scroll) {
+        state.current = n;
+        render();
+        if (scroll && window.innerWidth <= 860) {
+          document.getElementById("qcard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      function step(dir) {
+        var nums = filteredNumbers();
+        var idx = nums.indexOf(state.current);
+        if (idx === -1) idx = 0;
+        var next = nums[(idx + dir + nums.length) % nums.length];
+        goTo(next, false);
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", function () { step(-1); });
+      document.getElementById("nextBtn").addEventListener("click", function () { step(1); });
+      els.toggleAnswerBtn.addEventListener("click", function () {
+        state.revealed[state.current] = !state.revealed[state.current];
+        render();
+      });
+      document.getElementById("randomBtn").addEventListener("click", function () {
+        var nums = filteredNumbers().filter(function (n) { return n !== state.current; });
+        if (!nums.length) return;
+        var pick = nums[Math.floor(Math.random() * nums.length)];
+        goTo(pick, true);
+      });
+      els.toggleAllBtn.addEventListener("click", function () {
+        var showAll = revealedCount() !== 46;
+        QUESTIONS.forEach(function (q) { state.revealed[q.n] = showAll; });
+        render();
+      });
+
+      els.searchInput.addEventListener("input", function () {
+        var query = normalize(els.searchInput.value);
+        if (!query) {
+          els.searchResults.className = "search-results";
+          els.searchResults.innerHTML = "";
+          return;
+        }
+        var terms = query.split(" ");
+        var hits = QUESTIONS.filter(function (q) {
+          return terms.every(function (t) { return q._search.indexOf(t) !== -1; });
+        });
+        els.searchResults.innerHTML = "";
+        if (!hits.length) {
+          var d = document.createElement("div");
+          d.className = "search-empty";
+          d.textContent = "Không tìm thấy câu nào khớp “" + els.searchInput.value.trim() + "”. Thử từ khóa ngắn hơn nhé.";
+          els.searchResults.appendChild(d);
+        } else {
+          hits.forEach(function (q) {
+            var b = document.createElement("button");
+            b.type = "button";
+            var s = document.createElement("span");
+            s.className = "rnum";
+            s.textContent = "Câu " + q.n + ".";
+            b.appendChild(s);
+            b.appendChild(document.createTextNode(q.q));
+            b.addEventListener("click", function () {
+              state.filter = "all";
+              goTo(q.n, true);
+            });
+            els.searchResults.appendChild(b);
+          });
+        }
+        els.searchResults.className = "search-results open";
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+        else if (e.key === "a" || e.key === "A") {
+          state.revealed[state.current] = !state.revealed[state.current];
+          render();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
