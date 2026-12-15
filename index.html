@@ -88,8 +88,6 @@
       .btn:active { transform: scale(0.98); }
       .btn-random { background: var(--orange); color: #fff; }
       .btn-random:hover { background: #ea6608; }
-      .btn-ghost { background: #fff; border-color: var(--line); color: var(--cobalt-dark); }
-      .btn-ghost:hover { border-color: var(--cobalt); background: var(--cobalt-soft); }
 
       .layout { display: grid; grid-template-columns: minmax(0, 1fr) 308px; gap: 18px; align-items: start; }
       @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
@@ -174,7 +172,6 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
             Bốc câu ngẫu nhiên
           </button>
-          <button type="button" class="btn btn-ghost" id="toggleAllBtn">Hiện tất cả đáp án</button>
         </div>
       </section>
 
@@ -267,7 +264,6 @@
         answerBox: document.getElementById("answerBox"),
         answerBody: document.getElementById("answerBody"),
         toggleAnswerBtn: document.getElementById("toggleAnswerBtn"),
-        toggleAllBtn: document.getElementById("toggleAllBtn"),
         searchInput: document.getElementById("searchInput"),
         searchResults: document.getElementById("searchResults"),
         pickerHint: document.getElementById("pickerHint")
@@ -336,12 +332,6 @@
         });
       }
 
-      function revealedCount() {
-        var c = 0;
-        for (var k in state.revealed) if (state.revealed[k]) c++;
-        return c;
-      }
-
       function render() {
         var q = questionByNum(state.current);
         var open = !!state.revealed[state.current];
@@ -358,8 +348,6 @@
         renderAnswer(q);
         els.answerBox.className = "answer" + (open ? " open" : "");
         els.toggleAnswerBtn.textContent = open ? "Ẩn đáp án" : "Mở đáp án";
-        var count = revealedCount();
-        els.toggleAllBtn.textContent = count === 46 ? "Ẩn tất cả đáp án" : "Hiện tất cả đáp án";
         renderChips();
         renderGrid();
       }
@@ -391,12 +379,6 @@
         var pick = nums[Math.floor(Math.random() * nums.length)];
         goTo(pick, true);
       });
-      els.toggleAllBtn.addEventListener("click", function () {
-        var showAll = revealedCount() !== 46;
-        QUESTIONS.forEach(function (q) { state.revealed[q.n] = showAll; });
-        render();
-      });
-
       els.searchInput.addEventListener("input", function () {
         var query = normalize(els.searchInput.value);
         if (!query) {
